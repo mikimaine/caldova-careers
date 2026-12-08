@@ -1,12 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { ESLint } from 'eslint';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const require = createRequire(new URL('../package.json', import.meta.url));
 
 interface PackageJson {
     version: string;
@@ -17,7 +15,11 @@ interface PackageJson {
 const pkg = JSON.parse(readFileSync(`${root}package.json`, 'utf8')) as PackageJson;
 
 function installedVersion(name: string): string {
-    return (require(`${name}/package.json`) as PackageJson).version;
+    // Read the manifest from node_modules directly: some packages (such as
+    // @axe-core/playwright) do not export ./package.json.
+    return (
+        JSON.parse(readFileSync(`${root}node_modules/${name}/package.json`, 'utf8')) as PackageJson
+    ).version;
 }
 
 function atLeast(actual: string, minimum: string): boolean {
@@ -96,4 +98,50 @@ describe('contributor lint and type tooling', () => {
         const build = run('npm', ['run', 'build']);
         expect(build.status, build.stdout + build.stderr).toBe(0);
     }, 360_000);
+});
+
+// Latest test tooling within the current major at planning time (2026-12-08).
+const testTargets: Record<string, string> = {
+    vitest: '5.1.2',
+    '@playwright/test': '1.65.2',
+    '@axe-core/playwright': '4.14.1',
+};
+
+describe('contributor test tooling', () => {
+    it('[ac_01a25776-4acb-7114-a86f-79c19534ee92] declares and installs vitest, @playwright/test and @axe-core/playwright at their latest version in the current major', () => {
+        for (const [name, target] of Object.entries(testTargets)) {
+            const major = target.split('.')[0];
+            expect(pkg.devDependencies?.[name], name).toBe(`^${target}`);
+            const installed = installedVersion(name);
+            expect(installed.split('.')[0], name).toBe(major);
+            expect(atLeast(installed, target), `${name}@${installed} >= ${target}`).toBe(true);
+        }
+    });
+
+    it('[ac_01a25776-4acb-7f4f-bba6-833ae267980c] the unit suite runs on the updated vitest', () => {
+        // This test runs inside `npm run test:unit`; the vitest executing it is the installed one.
+        const running = installedVersion('vitest');
+        expect(atLeast(running, testTargets.vitest), `vitest@${running}`).toBe(true);
+        expect(running.split('.')[0]).toBe('5');
+    });
+
+    it('[ac_01a25776-4acb-7fcc-a0b8-7c037dab9f7c] npm audit reports no vulnerabilities in the full dependency tree', () => {
+        const result = run('npm', ['audit', '--json']);
+        const report = JSON.parse(result.stdout) as {
+            vulnerabilities?: Record<string, unknown>;
+            metadata?: { vulnerabilities?: { total?: number } };
+            error?: unknown;
+        };
+        expect(report.error, 'npm audit could not run').toBeUndefined();
+        expect(Object.keys(report.vulnerabilities ?? {})).toEqual([]);
+        expect(report.metadata?.vulnerabilities?.total).toBe(0);
+        expect(result.status).toBe(0);
+    }, 180_000);
+
+    it('[ac_01a25776-4acb-7a23-a7f2-540bc391ac9b] lint, typecheck and build pass with the updated test tooling', () => {
+        for (const script of ['lint', 'typecheck', 'build']) {
+            const result = run('npm', ['run', script]);
+            expect(result.status, `${script}\n${result.stdout}${result.stderr}`).toBe(0);
+        }
+    }, 540_000);
 });
