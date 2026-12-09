@@ -1,0 +1,13 @@
+schemaVersion: 1
+initiativeId: init_01a25776-47b8-7f24-bb6c-1bd2db7caadd
+title: Update dependency packages
+entries:
+  - key: 1-1
+    storyId: "1.1"
+    status: done
+  - key: 1-2
+    storyId: "1.2"
+    status: done
+  - key: 1-3
+    storyId: "1.3"
+    status: done
