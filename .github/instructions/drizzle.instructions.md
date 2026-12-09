@@ -20,7 +20,7 @@ The database stores anonymous applications only. Job postings are content collec
 - `db/migrate.ts` applies generated migrations.
 - `db/migrations/` contains generated Drizzle migrations and metadata; commit generated migrations with schema changes.
 - `db/test-helpers.ts` exposes `createTestDatabase()` for migrated in-memory libSQL tests.
-- `src/lib/db.ts` creates runtime database clients with `createDatabase(url)` and `getDatabase()`.
+- `src/lib/db.ts` creates runtime database clients with `createDatabase(url)` and `getDatabase()`. The URL comes from `DATABASE_URL`, defaults to `file:./.data/careers.db`, and the client creates the `.data/` folder if it is missing. `drizzle.config.ts` uses the same default.
 - `src/lib/applications.ts` owns the standalone Zod `applicationSchema` and injectable `createApplication(db, input)` insert helper.
 
 ## Migration workflow

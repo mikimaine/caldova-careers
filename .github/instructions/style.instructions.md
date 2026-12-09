@@ -9,7 +9,7 @@ Caldova Careers uses Tailwind CSS v4 through `@tailwindcss/vite`. Global styles 
 
 ## Theme
 
-Use a dark slate interface with Caldova brand accents: Navy `#16234B`, Royal `#2E6CFC`, and Ice `#F4F7FC`. Prefer slate surfaces, clear borders, and the Royal blue accent for calls to action, focus states, badges, and key metrics.
+Use a dark slate interface with Caldova brand accents: Navy `#16234B`, Royal `#2E6CFC`, and Ice `#F4F7FC`. `src/styles/global.css` remaps Tailwind's `blue` scale onto these colours in an `@theme` block (`blue-900` is Navy, `blue-600` is Royal, `blue-50` is Ice). Use the `blue-*` utilities rather than hard-coded hex values. Prefer slate surfaces, clear borders, and the Royal blue accent for calls to action, focus states, badges, and key metrics.
 
 ## Patterns
 

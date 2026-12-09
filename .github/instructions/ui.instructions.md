@@ -1,3 +1,8 @@
+---
+description: 'UI, component, and user-flow strategy for Caldova Careers'
+applyTo: 'src/components/**/*.astro,src/layouts/**/*.astro,src/pages/**/*.astro'
+---
+
 # Caldova Careers UI strategy
 
 Use this guidance when creating or changing components, pages, and user flows in Caldova Careers.
@@ -16,7 +21,7 @@ Use native HTML first: links for navigation, buttons for actions, labels for inp
 
 ## Testability
 
-Add stable `data-testid` attributes to repeated or workflow-critical elements. Good examples include `role-card`, `role-detail`, `apply-form`, `apply-submit`, `role-search`, `role-sort`, `department-filter`, and `pagination-next`.
+Add stable `data-testid` attributes to repeated or workflow-critical elements. The ids in use today include `role-card`, `role-title`, `roles-grid`, `roles-count`, `department-filter`, `role-detail-title`, `apply-form`, `apply-submit`, `empty-state`, and `thanks`. Name new controls in the same kebab-case style, for example `role-search`, `role-sort`, or `pagination-next` when those features are added.
 
 ## Role examples
 

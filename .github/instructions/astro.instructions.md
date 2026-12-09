@@ -44,7 +44,11 @@ Keep `src/pages/404.astro` branded for Caldova Careers. It should help visitors 
 
 ## Testability
 
-Add `data-testid` to workflow-critical interactive elements and repeated cards, such as `role-card`, `role-search`, `role-sort`, `department-filter`, and `apply-submit`. Prefer accessible names that align with visible labels.
+Add `data-testid` to workflow-critical interactive elements and repeated cards, such as `role-card`, `department-filter`, `roles-count`, `role-detail-title`, and `apply-submit`. Prefer accessible names that align with visible labels.
+
+## Listing filter
+
+The department filter on `src/pages/index.astro` is client-side: an `is:inline` script shows or hides each `role-card` by its `data-department` attribute and reads and writes the `?department=` query parameter, which is the source of truth. The filter and count line start `hidden` so that without JavaScript every card shows. Keep the page prerendered when you extend the listing.
 
 ## Type checking
 
