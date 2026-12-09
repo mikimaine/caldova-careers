@@ -44,7 +44,7 @@ Use the dark slate Caldova theme with Navy `#16234B`, Royal `#2E6CFC`, and Ice `
 - `npm run db:generate` — generate Drizzle migrations.
 - `npm run db:migrate` — run `tsx db/migrate.ts`.
 - `npm run db:setup` — migrate only; there is no seed step.
-- `npm run test:unit` — run Vitest over `src/**/*.test.ts` and `db/**/*.test.ts`. This includes `src/tooling.test.ts`, which also runs lint, typecheck, build, and `npm audit`, so it is the slowest part of the suite and needs network access.
+- `npm run test:unit` — run Vitest over `src/**/*.test.ts` and `db/**/*.test.ts`.
 - `npm run test:e2e` — run Playwright against the built Node server.
 - `npm run test:e2e:install` — install Chromium for Playwright.
 - `npm run lint` — run ESLint.
@@ -59,7 +59,6 @@ Use the dark slate Caldova theme with Navy `#16234B`, Royal `#2E6CFC`, and Ice `
 - `src/lib/applications.ts` — standalone Zod validation and application insert helper.
 - `src/lib/db.ts` — database client creation.
 - `src/lib/*.test.ts` — Vitest unit tests beside the code they test (`*.db.test.ts` for tests against `createTestDatabase()`).
-- `src/tooling.test.ts` — Vitest checks on the toolchain versions and on lint, typecheck, and build.
 - `src/components/` — `Header`, `RoleCard`, `Tag`, `EmptyState`, and `ApplyForm` components.
 - `src/layouts/Layout.astro` — shared page shell.
 - `src/pages/` — listing, detail, apply endpoint, thanks, about, and 404 routes.

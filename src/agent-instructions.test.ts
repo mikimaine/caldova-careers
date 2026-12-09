@@ -336,7 +336,7 @@ describe('.github/instructions', () => {
             }
         }
         expect(unknown).toEqual([]);
-        for (const helper of ['sortByNewest', 'listDepartments', 'listDepartmentCounts', 'formatFilterOption', 'formatPostedDate']) {
+        for (const helper of ['sortByNewest', 'listDepartments', 'formatPostedDate']) {
             expect(exports.has(helper), helper).toBe(true);
             expect(read(`${INSTRUCTIONS_DIR}/unit-tests.instructions.md`)).toContain(`\`${helper}\``);
         }
@@ -411,8 +411,6 @@ describe('.github/instructions', () => {
         const unitTests = files.filter((file) => file.endsWith('.test.ts'));
         expect(unitTests).toEqual(expect.arrayContaining(['src/lib/jobs.test.ts', 'src/lib/applications.db.test.ts']));
         expect(read('src/lib/applications.db.test.ts')).toContain('createTestDatabase()');
-        const tooling = read('src/tooling.test.ts');
-        for (const command of ["'lint', 'typecheck', 'build'", "['audit', '--json']"]) expect(tooling).toContain(command);
 
         const playwright = read('playwright.config.ts');
         expect(playwright).toContain("testDir: './e2e-tests'");
@@ -489,7 +487,6 @@ describe('fixes to stale guidance', () => {
             expect(firstIndented?.match(/^ +/)?.[0], file).toBe('    ');
         }
         expect(copilot).toContain('`src/styles/global.css`');
-        expect(copilot).toContain('`src/tooling.test.ts`');
 
         const unit = read(`${INSTRUCTIONS_DIR}/unit-tests.instructions.md`);
         expect(unit).not.toContain('Exercise 2');
@@ -505,7 +502,9 @@ describe('fixes to stale guidance', () => {
         expect(frontmatter(read(`${INSTRUCTIONS_DIR}/content.instructions.md`))?.applyTo).toContain('src/content/jobs/*.md');
 
         const skill = read(SKILL);
-        expect(skill).toContain('`src/tooling.test.ts`');
+        // test:unit runs no build, so the routine still leaves the build out.
+        expect(skill).toContain('build the app');
+        expect(read('package.json')).not.toMatch(/"test:unit": "[^"]*build/);
 
         const template = read(PR_TEMPLATE);
         expect(section(template, 'Validation').split(/^End-to-end/m)[0]).not.toContain('test:e2e');
