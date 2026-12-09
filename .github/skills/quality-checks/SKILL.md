@@ -13,7 +13,9 @@ Use this skill when you need to validate changes in Caldova Careers. For a gener
 | ----- | ------- | ----- |
 | Lint | `npm run lint` | ESLint over the project. |
 | Typecheck | `npm run typecheck` | Runs `astro check`; this is the single typecheck command. |
-| Unit tests | `npm run test:unit` | Vitest tests for pure helpers and the applications layer. |
+| Unit tests | `npm run test:unit` | Vitest over `src/**/*.test.ts` and `db/**/*.test.ts`: pure job helpers and the applications layer. |
+
+While iterating, a single file such as `npx vitest run src/lib/jobs.test.ts` is a faster targeted check. Run the full command before handing off.
 
 ## Database notes
 

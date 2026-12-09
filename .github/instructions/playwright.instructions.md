@@ -13,7 +13,7 @@ The suite uses `webServer.command: 'npm run build && npm run start'` because the
 
 ## Locator strategy
 
-Prefer role-based locators and accessible names. Use `data-testid` for repeated cards and workflow-critical controls when roles are not enough, such as `role-card`, `apply-submit`, `role-search`, and pagination controls.
+Prefer role-based locators and accessible names. Use `page.getByTestId()` for repeated cards and workflow-critical controls when roles are not enough, such as `role-card`, `role-title`, `department-filter`, `roles-count`, `role-detail-title`, `apply-form`, and `apply-submit`. Derive expected counts from `src/content/jobs/` rather than hard-coding them, as `e2e-tests/home.spec.ts` does.
 
 ## Assertions
 
@@ -21,7 +21,7 @@ Use web-first assertions such as `toBeVisible()`, `toHaveURL()`, `toHaveText()`,
 
 ## Project scenarios
 
-Cover the roles listing, role detail pages, and the apply flow. The core scenarios should verify that all role cards render, axe accessibility checks pass, and submitting an application navigates to `/thanks`.
+Cover the roles listing, role detail pages, and the apply flow. The core scenarios should verify that all role cards render, axe accessibility checks pass, and submitting an application navigates to `/thanks`. Run accessibility checks with `new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()` from `@axe-core/playwright` and expect no violations.
 
 ## Test organization
 
