@@ -9,8 +9,12 @@ Use Vitest for fast tests around pure logic and the small applications data laye
 
 ## High-value test layers
 
-1. Test pure job helpers directly with `Job[]` fixtures. Cover sorting, date formatting, filters, pagination, and the Exercise 2 departments helper.
+1. Test pure job helpers in `src/lib/jobs.ts` directly with `Job[]` fixtures. Today these are `sortByNewest`, `listDepartments`, `listDepartmentCounts`, `formatFilterOption`, and `formatPostedDate`. Any new helper, such as search, sorting options, filters, or pagination, gets its own tests.
 2. Test the applications layer by validating `applicationSchema` directly and testing `createApplication()` against `createTestDatabase()`.
+
+## Where tests live
+
+Vitest runs `src/**/*.test.ts` and `db/**/*.test.ts` (see `vitest.config.ts`). Put a test beside the module it covers, such as `src/lib/jobs.test.ts`. Name tests that use a migrated database `*.db.test.ts`, such as `src/lib/applications.db.test.ts`. When a test proves an acceptance criterion, start its name with the criterion id in brackets, for example `it('[ac_…] lists each Department exactly once', …)`.
 
 ## Pure helper tests
 
@@ -23,3 +27,5 @@ Test `applicationSchema` without a database for validation failures and normaliz
 ## Boundaries
 
 Do not start Astro, hit `/api/apply`, or run the built Node server from unit tests. Those behaviors belong in Playwright specs.
+
+The one exception is `src/tooling.test.ts`. It checks installed toolchain versions and shells out to `npm run lint`, `npm run typecheck`, `npm run build`, and `npm audit`, so it is the slowest file in the suite and needs network access. Keep tests of application behavior out of that file.

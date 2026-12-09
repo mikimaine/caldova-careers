@@ -28,7 +28,7 @@ Use `getCollection('jobs')` in pages, map entries to plain `Job` objects, and pa
 
 - Use TypeScript with explicit parameter and return types on every exported function.
 - Prefer small, pure, single-purpose helpers in `src/lib/` that operate on plain arrays and are easy to unit-test.
-- Keep imports at the top of the file and use consistent 2-space indentation.
+- Keep imports at the top of the file and match the indentation of the file you edit (TypeScript in `src/` and `db/` uses 4 spaces; `.astro` files and root config files vary, so follow the surrounding code).
 - Name functions and variables descriptively; avoid abbreviations.
 
 ## Styling and accessibility
@@ -44,7 +44,7 @@ Use the dark slate Caldova theme with Navy `#16234B`, Royal `#2E6CFC`, and Ice `
 - `npm run db:generate` — generate Drizzle migrations.
 - `npm run db:migrate` — run `tsx db/migrate.ts`.
 - `npm run db:setup` — migrate only; there is no seed step.
-- `npm run test:unit` — run Vitest.
+- `npm run test:unit` — run Vitest over `src/**/*.test.ts` and `db/**/*.test.ts`. This includes `src/tooling.test.ts`, which also runs lint, typecheck, build, and `npm audit`, so it is the slowest part of the suite and needs network access.
 - `npm run test:e2e` — run Playwright against the built Node server.
 - `npm run test:e2e:install` — install Chromium for Playwright.
 - `npm run lint` — run ESLint.
@@ -58,9 +58,12 @@ Use the dark slate Caldova theme with Navy `#16234B`, Royal `#2E6CFC`, and Ice `
 - `src/lib/jobs.ts` — pure helpers over `Job[]` arrays.
 - `src/lib/applications.ts` — standalone Zod validation and application insert helper.
 - `src/lib/db.ts` — database client creation.
+- `src/lib/*.test.ts` — Vitest unit tests beside the code they test (`*.db.test.ts` for tests against `createTestDatabase()`).
+- `src/tooling.test.ts` — Vitest checks on the toolchain versions and on lint, typecheck, and build.
 - `src/components/` — `Header`, `RoleCard`, `Tag`, `EmptyState`, and `ApplyForm` components.
 - `src/layouts/Layout.astro` — shared page shell.
 - `src/pages/` — listing, detail, apply endpoint, thanks, about, and 404 routes.
+- `src/styles/global.css` — Tailwind import and the Caldova brand `@theme`.
 - `db/` — Drizzle schema, migrations, migration runner, and test helpers.
 - `e2e-tests/` — Playwright specs.
 

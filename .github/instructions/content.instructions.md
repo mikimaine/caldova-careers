@@ -1,6 +1,6 @@
 ---
 description: 'Content collection and pure helper conventions for Caldova Careers'
-applyTo: 'src/content.config.ts,src/lib/*.ts,src/types/*.ts'
+applyTo: 'src/content.config.ts,src/content/jobs/*.md,src/lib/*.ts,src/types/*.ts'
 ---
 
 # Content collection data-layer conventions
@@ -9,7 +9,7 @@ Job postings are content, not relational data. Keep role data in Astro Content C
 
 ## Jobs collection
 
-The `jobs` collection is defined in `src/content.config.ts` using `import { z } from 'astro/zod'` and a glob loader over `src/content/jobs/*.md`. Each Markdown file owns frontmatter for `title`, `department`, `location`, `type`, `remote`, `postedDate`, and `summary`. The entry `id` is the filename slug and should be used as the stable role id.
+The `jobs` collection is defined in `src/content.config.ts` using `import { z } from 'astro/zod'` and a glob loader over `src/content/jobs/*.md`. Each Markdown file owns frontmatter for `title`, `department`, `location`, `type`, `remote`, `postedDate`, and `summary`. `type` is one of `Full-time`, `Part-time`, or `Contract`. `remote` defaults to `false`. `department` is trimmed. `postedDate` is an ISO-8601 date string. Keep `src/types/job.ts` in step with any schema change. The entry `id` is the filename slug and should be used as the stable role id.
 
 > [!IMPORTANT]
 > Do not put job postings in the database. Do not add seed scripts or relational job tables.
